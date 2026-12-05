@@ -1,0 +1,53 @@
+# Test scenarios
+
+- AC-01: new customer has an account
+- AC-02: account IDs are unique numeric strings
+- AC-03: Open checking account
+- AC-04: Open savings account
+- AC-05: account details match selected account
+- AC-06: account activity filter is available
+- AC-07: activity filter returns a table or empty state
+- API-01: accounts endpoint returns HTTP 200
+- API-02: response content type is JSON
+- API-03: accounts satisfy response schema
+- API-04: API and UI account IDs agree
+- API-05: account IDs are unique
+- API-06: accounts belong to the registered customer
+- AU-01: registration establishes session
+- AU-02: valid credentials login after logout
+- AU-03: invalid password rejected
+- AU-04: blank login rejected
+- AU-05: Registration requires first name
+- AU-06: Registration requires last name
+- AU-07: Registration requires username
+- AU-08: Registration requires password
+- AU-09: mismatched passwords rejected
+- AU-10: duplicate username rejected
+- AX-01: Home WCAG automated check
+- AX-02: Registration WCAG automated check
+- AX-03: login fields support keyboard focus
+- BL-01: bill pay form available
+- BL-02: required payee validation
+- BL-03: mismatched beneficiary confirmation rejected
+- LN-01: loan form exposes amount and down payment
+- LN-02: loan request returns explicit business decision
+- RS-01: 390px viewport
+- RS-02: 768px viewport
+- RS-03: 1366px viewport
+- SE-01: Deny unauthenticated overview
+- SE-02: Deny unauthenticated transfer
+- SE-03: Deny unauthenticated bill pay
+- SE-04: logout invalidates protected page access
+- SE-05: second browser context has no authenticated session
+- SM-01: homepage returns success
+- SM-02: username is editable
+- SM-03: password uses masked input
+- SM-04: login submit is enabled
+- SM-05: register link navigates to registration
+- SM-06: registration has confirmation field
+- SM-07: forgot login page is reachable
+- TR-01: Transfer $1.00 preserves balances
+- TR-02: Transfer $0.01 preserves balances
+- TR-03: Transfer $5.25 preserves balances
+- TR-04: Reject blank amount
+- TR-05: Reject non-numeric amount

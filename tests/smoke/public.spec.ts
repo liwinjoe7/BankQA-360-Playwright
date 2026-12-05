@@ -1,0 +1,10 @@
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../../pages/LoginPage';
+import { RegisterPage } from '../../pages/RegisterPage';
+test('SM-01 @smoke homepage returns success', async ({page}) => { const res=await page.goto('index.htm'); expect(res?.ok()).toBeTruthy(); await expect(page).toHaveTitle(/ParaBank/i); });
+test('SM-02 @smoke username is editable', async ({page}) => { const p=new LoginPage(page); await p.open(); await expect(p.username).toBeEditable(); });
+test('SM-03 @smoke password uses masked input', async ({page}) => { const p=new LoginPage(page); await p.open(); await expect(p.password).toHaveAttribute('type','password'); });
+test('SM-04 @smoke login submit is enabled', async ({page}) => { const p=new LoginPage(page); await p.open(); await expect(p.submit).toBeEnabled(); });
+test('SM-05 @smoke register link navigates to registration', async ({page}) => { await page.goto('index.htm'); await page.getByRole('link',{name:'Register',exact:true}).click(); await expect(page).toHaveURL(/register\.htm/); await expect(new RegisterPage(page).submit).toBeVisible(); });
+test('SM-06 @smoke registration has confirmation field', async ({page}) => { const p=new RegisterPage(page); await p.open(); await expect(p.field('repeatedPassword')).toHaveAttribute('type','password'); });
+test('SM-07 @smoke forgot login page is reachable', async ({page}) => { await page.goto('index.htm'); await page.getByRole('link',{name:'Forgot login info?'}).click(); await expect(page).toHaveURL(/lookup\.htm/); await expect(page.locator('#rightPanel h1')).toBeVisible(); });

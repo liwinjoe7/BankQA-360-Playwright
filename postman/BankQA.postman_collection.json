@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "BankQA 360 \u2014 read-only smoke",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Only read-only demo pages. Authenticated API testing is implemented in Playwright with owned local accounts."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://parabank.parasoft.com/parabank"
+    }
+  ],
+  "item": [
+    {
+      "name": "Home",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/index.htm"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"ParaBank page\", () => pm.expect(pm.response.text()).to.include(\"ParaBank\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registration",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/register.htm"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"ParaBank page\", () => pm.expect(pm.response.text()).to.include(\"ParaBank\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Service documentation",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/services.htm"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"ParaBank page\", () => pm.expect(pm.response.text()).to.include(\"ParaBank\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "OpenAPI specification (read-only)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/services/bank/openapi.json"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON OpenAPI spec\", () => { const j = pm.response.json(); pm.expect(j.paths).to.have.property('/customers/{customerId}/accounts'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "REST WADL specification (read-only)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/services/bank?_wadl&_type=xml"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"WADL XML returned\", () => pm.expect(pm.response.text()).to.include(\"application\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

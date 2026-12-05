@@ -1,0 +1,2 @@
+import {test,expect} from '../../fixtures/local';
+for(const [id,width,height] of [['RS-01',390,844],['RS-02',768,1024],['RS-03',1366,768]] as const){test(`${id} @regression login is usable without horizontal overflow at ${width}px`,async ({page})=>{await page.setViewportSize({width,height}); await page.goto('index.htm'); await expect(page.locator('#loginPanel input[name="username"]')).toBeVisible(); expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);});}
