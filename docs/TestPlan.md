@@ -1,4 +1,4 @@
-# Test plan — BankQA 360
+# Test plan — QualityForge (`QualityForge-Playwright`)
 ## Scope
 ParaBank web login, registration, account opening, transfers, bill-payment validation, loan decision, authenticated account API, session boundaries, accessibility and responsive layout. Public demo: navigation/rendering only. All other tests require a disposable owned local instance. Performance is a tiny local smoke, not a load-capacity study.
 ## Strategy

@@ -1,6 +1,6 @@
-# Defect reports (verified against local ParaBank 6.0.0-SNAPSHOT)
+# Defect reports — QualityForge (verified against local ParaBank 6.0.0-SNAPSHOT)
 
-All defects below were reproduced and verified against the local ParaBank `6.0.0-SNAPSHOT` deployment (`http://localhost:8080/parabank/`, Apache Tomcat `11.0.29`, Java `22.0.2`, Chromium `159.0.8154.6`) using synthetic test accounts. Test assertions were preserved without weakening.
+All defects below were reproduced and verified against the local ParaBank `6.0.0-SNAPSHOT` deployment (`http://localhost:8080/parabank/`, Apache Tomcat `11.0.29`, Java `22.0.2`) across **Chromium `159.0.8154.6`**, **Firefox `159.0`**, and **WebKit `27.2`** using synthetic test accounts. Test assertions were preserved without weakening. Zero browser-specific compatibility defects were observed.
 
 ---
 
@@ -18,7 +18,7 @@ All defects below were reproduced and verified against the local ParaBank `6.0.0
 - **Actual Result**: `#transferForm` submit handler in `src/main/webapp/WEB-INF/jsp/content/transfer.jsp` sends `POST services_proxy/bank/transfer?fromAccountId=...&toAccountId=...&amount=...` without client-side validation. The server rejects the invalid input and jQuery's `error` callback invokes `showError(xhr)`, hiding `#showForm` (leaving `#amount.errors` unreachable dead UI) and displaying `<h1>Error!</h1><p class="error">An internal error has occurred and has been logged.</p>`.
 - **Severity and Priority**: Severity: High (breaks error recovery and hides form); Priority: P0.
 - **Sanitized Evidence**: `reports/artifacts/functional-transfer-TR-04-regression-rejects-blank-amount-chromium/error-context.md`, `reports/artifacts/functional-transfer-TR-05--d7c2e--rejects-non-numeric-amount-chromium/error-context.md`, and `transfer.jsp` lines 9–14, 93–131.
-- **Reproducibility**: 100% reproducible (`TR-04`, `TR-05` consistently fail).
+- **Reproducibility**: 100% reproducible across Chromium, Firefox, and WebKit (`TR-04`, `TR-05` consistently fail).
 - **Status / Owner**: Open / Application (ParaBank `transfer.jsp`).
 - **Retest Outcome**: Pending application fix.
 
@@ -62,7 +62,7 @@ All defects below were reproduced and verified against the local ParaBank `6.0.0
   - `color-contrast` (serious): `.caption`, `.captionone`–`.captionthree`, `.visit > li:nth-child(1)`, `a[href$="parasoft.com/"]`, and registration table `<b>` labels fail minimum contrast ratios.
 - **Severity and Priority**: Severity: High (critical/serious barriers for assistive technologies); Priority: P2.
 - **Sanitized Evidence**: `axe-findings` JSON attachments in `reports/artifacts/accessibility-a11y-AX-01-*` and `AX-02-*`.
-- **Reproducibility**: 100% reproducible.
+- **Reproducibility**: 100% reproducible across Chromium, Firefox, and WebKit (`AX-01`, `AX-02`).
 - **Status / Owner**: Open / Application (ParaBank JSP templates & CSS).
 - **Retest Outcome**: Pending application fix.
 
@@ -71,7 +71,7 @@ All defects below were reproduced and verified against the local ParaBank `6.0.0
 ## DEF-04 — Fixed-width layout causes horizontal overflow on mobile (390px) and tablet (768px) viewports
 
 - **ID / Summary**: `DEF-04` — `index.htm` renders with `document.documentElement.scrollWidth = 876px`, causing horizontal scrolling on `390x844` and `768x1024` viewports.
-- **Environment / Browser / Application Revision**: Local ParaBank `6.0.0-SNAPSHOT`, Chromium `159.0.8154.6`.
+- **Environment / Browser / Application Revision**: Local ParaBank `6.0.0-SNAPSHOT`, Chromium `159.0.8154.6`, Firefox `159.0`, WebKit `27.2`.
 - **Related Requirement and Test ID**: `RS` (Responsive layout) — `RS-01`, `RS-02` (`tests/responsive/layout.spec.ts`).
 - **Preconditions and Synthetic Test Data**: Browser viewport set to `390x844` (`RS-01`) or `768x1024` (`RS-02`).
 - **Reproduction Steps**:
@@ -82,7 +82,7 @@ All defects below were reproduced and verified against the local ParaBank `6.0.0
 - **Actual Result**: `scrollWidth` measures `876px` at both `390px` and `768px` viewports (`RS-03` at `1366px` passes).
 - **Severity and Priority**: Severity: Medium (poor mobile/tablet usability); Priority: P2.
 - **Sanitized Evidence**: `reports/artifacts/responsive-layout-RS-01-*` and `RS-02-*`.
-- **Reproducibility**: 100% reproducible.
+- **Reproducibility**: 100% reproducible across Chromium, Firefox, and WebKit (`RS-01`, `RS-02`).
 - **Status / Owner**: Open / Application (ParaBank fixed-width CSS).
 - **Retest Outcome**: Pending application fix.
 

@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "BankQA 360 \u2014 read-only smoke",
+    "name": "QualityForge \u2014 read-only smoke",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "Only read-only demo pages. Authenticated API testing is implemented in Playwright with owned local accounts."
   },

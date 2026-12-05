@@ -1,4 +1,4 @@
-BankQA-360/
+QualityForge-Playwright/
   .env.example
   .github/workflows/qa.yml
   .gitignore
@@ -7,6 +7,7 @@ BankQA-360/
   config/env.ts
   config/safety.cjs
   config/safety.d.cts
+  docs/BrowserComparison.md
   docs/BugReports.md
   docs/BuildVerification.md
   docs/InterviewGuide.md

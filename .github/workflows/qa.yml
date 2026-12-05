@@ -1,4 +1,4 @@
-name: BankQA checks
+name: QualityForge checks
 on:
   push:
   pull_request:

@@ -1,8 +1,8 @@
 {
-  "name": "bankqa-360-playwright",
+  "name": "qualityforge-playwright",
   "version": "1.0.0",
   "private": true,
-  "description": "Docker-free ParaBank QA automation portfolio",
+  "description": "QualityForge — Enterprise Banking Test Automation Framework for ParaBank (Docker-free)",
   "engines": {
     "node": ">=22"
   },
