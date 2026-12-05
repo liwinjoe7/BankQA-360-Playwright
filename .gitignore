@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+reports/*
+!reports/README.md
+test-results/
+playwright-report/
+playwright/.auth/
+*.log
